@@ -1,0 +1,1200 @@
+{
+ "ORB-M/room2": {
+  "config": "ORB-M",
+  "walk": "room2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9878682842287695,
+   "ate_m": 0.00657583599313671,
+   "ate_se3_m": 0.7943633248551638,
+   "jitter_m": 0.004842134741950645,
+   "rt_factor": 0.5938455201271297,
+   "usd_per_walk_hour": 0.11597803008082842,
+   "seconds": 85.54601693153381
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 2,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-M/room3": {
+  "config": "ORB-M",
+  "walk": "room3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9946902654867257,
+   "ate_m": 0.09721678045834466,
+   "ate_se3_m": 1.1945231055944954,
+   "jitter_m": 0.04533160180076008,
+   "rt_factor": 0.5957051957878751,
+   "usd_per_walk_hour": 0.116341224737372,
+   "seconds": 83.99731993675232
+  },
+  "meets_all": false,
+  "missed": [
+   "jitter"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-M/room4": {
+  "config": "ORB-M",
+  "walk": "room4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9730941704035875,
+   "ate_m": 0.007402132490809601,
+   "ate_se3_m": 0.7001129637991081,
+   "jitter_m": 0.00463692464891946,
+   "rt_factor": 0.6571288600125464,
+   "usd_per_walk_hour": 0.12833726636045031,
+   "seconds": 73.1737129688263
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 3,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-M/room5": {
+  "config": "ORB-M",
+  "walk": "room5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9824561403508771,
+   "ate_m": 0.02021868251291369,
+   "ate_se3_m": 0.6222866857395766,
+   "jitter_m": 0.014980545467462494,
+   "rt_factor": 0.6098302104399027,
+   "usd_per_walk_hour": 0.119099840098913,
+   "seconds": 86.78166627883911
+  },
+  "meets_all": false,
+  "missed": [
+   "jitter"
+  ],
+  "n_meeting": 1,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-M/room6": {
+  "config": "ORB-M",
+  "walk": "room6",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9829545454545454,
+   "ate_m": 0.23060858160231565,
+   "ate_se3_m": 0.9378101930601449,
+   "jitter_m": 0.046781101545121405,
+   "rt_factor": 0.6412201163498342,
+   "usd_per_walk_hour": 0.1252302887231226,
+   "seconds": 84.4834053516388
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter"
+  ],
+  "n_meeting": 1,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-M/corridor2": {
+  "config": "ORB-M",
+  "walk": "corridor2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.7202952029520295,
+   "ate_m": null,
+   "ate_se3_m": null,
+   "jitter_m": null,
+   "rt_factor": 0.5178324322361079,
+   "usd_per_walk_hour": 0.10113267401571187,
+   "seconds": 175.31765222549438
+  },
+  "meets_all": false,
+  "missed": [
+   "completeness",
+   "path error",
+   "jitter"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "none",
+  "gt_covered_runs": [
+   "none",
+   "none",
+   "none"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-M/corridor3": {
+  "config": "ORB-M",
+  "walk": "corridor3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.834625322997416,
+   "ate_m": 0.011925662058777195,
+   "ate_se3_m": 0.37517089258212466,
+   "jitter_m": 0.006322695138166349,
+   "rt_factor": 0.492867523829034,
+   "usd_per_walk_hour": 0.09625702740381034,
+   "seconds": 142.960711479187
+  },
+  "meets_all": false,
+  "missed": [
+   "completeness"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "start only",
+  "gt_covered_runs": [
+   "start only",
+   "start+end",
+   "start only"
+  ],
+  "gt_covered_differ": true
+ },
+ "ORB-M/corridor4": {
+  "config": "ORB-M",
+  "walk": "corridor4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9896373056994818,
+   "ate_m": 0.7001300746653447,
+   "ate_se3_m": 1.1445330600528867,
+   "jitter_m": 0.08773708942951333,
+   "rt_factor": 0.579927356954717,
+   "usd_per_walk_hour": 0.11325981281325623,
+   "seconds": 55.848801374435425
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end",
+   "start+end",
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-M/corridor5": {
+  "config": "ORB-M",
+  "walk": "corridor5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9907016060862215,
+   "ate_m": 0.3584119035316858,
+   "ate_se3_m": 0.5126619458701422,
+   "jitter_m": 0.017908039695643994,
+   "rt_factor": 0.4865777847066045,
+   "usd_per_walk_hour": 0.09502864135319986,
+   "seconds": 143.86147141456604
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "start only",
+  "gt_covered_runs": [
+   "start only",
+   "start only",
+   "start only"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/room2": {
+  "config": "ORB-SI+feat750",
+  "walk": "room2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9792027729636048,
+   "ate_m": 0.005752484177491601,
+   "ate_se3_m": 0.014910711103149359,
+   "jitter_m": 0.0028384385001822133,
+   "rt_factor": 0.8123531522394457,
+   "usd_per_walk_hour": 0.15865257063236374,
+   "seconds": 117.0229868888855
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 3,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/room3": {
+  "config": "ORB-SI+feat750",
+  "walk": "room3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9769911504424779,
+   "ate_m": 0.00840314756630583,
+   "ate_se3_m": 0.009362103817813184,
+   "jitter_m": 0.003543851629788153,
+   "rt_factor": 0.8056416101851568,
+   "usd_per_walk_hour": 0.15734180646916113,
+   "seconds": 113.59937191009521
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 3,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/room4": {
+  "config": "ORB-SI+feat750",
+  "walk": "room4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9730941704035875,
+   "ate_m": 0.010230597691173236,
+   "ate_se3_m": 0.011338016423209125,
+   "jitter_m": 0.004655336348043205,
+   "rt_factor": 0.8438198465246471,
+   "usd_per_walk_hour": 0.1647980160262636,
+   "seconds": 93.96244025230408
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 3,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/room5": {
+  "config": "ORB-SI+feat750",
+  "walk": "room5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9789473684210527,
+   "ate_m": 0.009242925446601664,
+   "ate_se3_m": 0.010715908029744745,
+   "jitter_m": 0.005733300723344402,
+   "rt_factor": 0.8215988315235823,
+   "usd_per_walk_hour": 0.16045825179655562,
+   "seconds": 116.91732287406921
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 3,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/room6": {
+  "config": "ORB-SI+feat750",
+  "walk": "room6",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9924242424242424,
+   "ate_m": 0.005727541493748155,
+   "ate_se3_m": 0.006241045932663641,
+   "jitter_m": 0.0028601224546639234,
+   "rt_factor": 0.8543840369293286,
+   "usd_per_walk_hour": 0.16686120241229788,
+   "seconds": 112.56863451004028
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 3,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/corridor2": {
+  "config": "ORB-SI+feat750",
+  "walk": "corridor2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9793357933579335,
+   "ate_m": 0.017341634119539928,
+   "ate_se3_m": 0.01982687845517487,
+   "jitter_m": 0.005128085819122259,
+   "rt_factor": 0.7431599660455883,
+   "usd_per_walk_hour": 0.1451391413687034,
+   "seconds": 251.60467433929443
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 3,
+  "n_runs": 3,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end",
+   "start+end",
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/corridor3": {
+  "config": "ORB-SI+feat750",
+  "walk": "corridor3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9810508182601206,
+   "ate_m": 0.014055491435049423,
+   "ate_se3_m": 0.014813207339478527,
+   "jitter_m": 0.004093349602450212,
+   "rt_factor": 0.73601132274303,
+   "usd_per_walk_hour": 0.14374301133171377,
+   "seconds": 213.48678350448608
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 2,
+  "n_runs": 3,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end",
+   "start+end",
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/corridor4": {
+  "config": "ORB-SI+feat750",
+  "walk": "corridor4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9715025906735751,
+   "ate_m": 0.14658945638621929,
+   "ate_se3_m": 0.14839139895419495,
+   "jitter_m": 0.008146836827161823,
+   "rt_factor": 0.7985869462950786,
+   "usd_per_walk_hour": 0.15596403061142886,
+   "seconds": 76.90639734268188
+  },
+  "meets_all": false,
+  "missed": [
+   "path error"
+  ],
+  "n_meeting": 1,
+  "n_runs": 3,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end",
+   "start+end",
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "ORB-SI+feat750/corridor5": {
+  "config": "ORB-SI+feat750",
+  "walk": "corridor5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.981403212172443,
+   "ate_m": 0.025195626620511388,
+   "ate_se3_m": 0.02646194920235305,
+   "jitter_m": 0.0031862112804157054,
+   "rt_factor": 0.7392626672430747,
+   "usd_per_walk_hour": 0.14437799891257247,
+   "seconds": 218.57022333145142
+  },
+  "meets_all": true,
+  "missed": [],
+  "n_meeting": 2,
+  "n_runs": 3,
+  "gt_covered": "start only",
+  "gt_covered_runs": [
+   "start only",
+   "start only",
+   "start only"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/room2": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "room2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.1646956552893965,
+   "ate_se3_m": 2.2965609466948145,
+   "jitter_m": 0.013007525915431358,
+   "rt_factor": 1.7082444143465039,
+   "usd_per_walk_hour": 0.3336201341218722,
+   "seconds": 246.08
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/room3": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "room3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.23008849557522124,
+   "ate_m": 0.011275821675034043,
+   "ate_se3_m": 3.920445603383188,
+   "jitter_m": 0.0016197806060741725,
+   "rt_factor": 1.3995972785472017,
+   "usd_per_walk_hour": 0.2733413485002685,
+   "seconds": 197.35
+  },
+  "meets_all": false,
+  "missed": [
+   "completeness",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/room4": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "room4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.032279459941327325,
+   "ate_se3_m": 2.6369519718133474,
+   "jitter_m": 0.0034530491325031306,
+   "rt_factor": 2.6026083301440375,
+   "usd_per_walk_hour": 0.5082894068771305,
+   "seconds": 289.81
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/room5": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "room5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.03040737245852813,
+   "ate_se3_m": 2.8274865680154284,
+   "jitter_m": 0.00391210529527619,
+   "rt_factor": 2.7026526338130146,
+   "usd_per_walk_hour": 0.5278280593836817,
+   "seconds": 384.6
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/room6": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "room6",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.04353232235888231,
+   "ate_se3_m": 2.6172663514327694,
+   "jitter_m": 0.0016302485552500694,
+   "rt_factor": 3.3571620448222967,
+   "usd_per_walk_hour": 0.6556537473537946,
+   "seconds": 442.32
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/corridor2": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "corridor2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.2988929889298893,
+   "ate_m": null,
+   "ate_se3_m": null,
+   "jitter_m": null,
+   "rt_factor": 1.1036429352599155,
+   "usd_per_walk_hour": 0.2155414652562615,
+   "seconds": 373.65
+  },
+  "meets_all": false,
+  "missed": [
+   "completeness",
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "none",
+  "gt_covered_runs": [
+   "none"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/corridor3": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "corridor3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.16881998277347116,
+   "ate_m": null,
+   "ate_se3_m": null,
+   "jitter_m": null,
+   "rt_factor": 1.2009966152559237,
+   "usd_per_walk_hour": 0.2345546389594819,
+   "seconds": 348.36
+  },
+  "meets_all": false,
+  "missed": [
+   "completeness",
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "none",
+  "gt_covered_runs": [
+   "none"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/corridor4": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "corridor4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.40414507772020725,
+   "ate_m": 0.0030468299638936806,
+   "ate_se3_m": 0.7756684205298937,
+   "jitter_m": 0.0017721723871028919,
+   "rt_factor": 1.3169877396193321,
+   "usd_per_walk_hour": 0.25720770554765554,
+   "seconds": 126.83
+  },
+  "meets_all": false,
+  "missed": [
+   "completeness",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "end only",
+  "gt_covered_runs": [
+   "end only"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-i-clahe_fast/corridor5": {
+  "config": "colmap-i-clahe_fast",
+  "walk": "corridor5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.31191885038038886,
+   "ate_m": null,
+   "ate_se3_m": null,
+   "jitter_m": null,
+   "rt_factor": 1.1291357307082694,
+   "usd_per_walk_hour": 0.220520208207325,
+   "seconds": 333.84
+  },
+  "meets_all": false,
+  "missed": [
+   "completeness",
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "none",
+  "gt_covered_runs": [
+   "none"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/room2": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "room2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.23752535224807994,
+   "ate_se3_m": 2.3405056117572123,
+   "jitter_m": 0.018034845900173166,
+   "rt_factor": 2.0151425188582843,
+   "usd_per_walk_hour": 0.39355733393302295,
+   "seconds": 290.29
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/room3": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "room3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.9495178452698955,
+   "ate_se3_m": 3.1002485688195325,
+   "jitter_m": 0.06101733755476148,
+   "rt_factor": 1.9473089472687641,
+   "usd_per_walk_hour": 0.3803094374015896,
+   "seconds": 274.58
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/room4": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "room4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.06749442195395365,
+   "ate_se3_m": 2.596620217823739,
+   "jitter_m": 0.024483396898119306,
+   "rt_factor": 2.2629697840412546,
+   "usd_per_walk_hour": 0.44195799882325704,
+   "seconds": 251.99
+  },
+  "meets_all": false,
+  "missed": [
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/room5": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "room5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.03660456741457431,
+   "ate_se3_m": 2.84331839615638,
+   "jitter_m": 0.004362502162853956,
+   "rt_factor": 1.979345208960249,
+   "usd_per_walk_hour": 0.3865661193099366,
+   "seconds": 281.67
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/room6": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "room6",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.03696288746042609,
+   "ate_se3_m": 2.662909756361684,
+   "jitter_m": 0.001494174714740878,
+   "rt_factor": 2.1685086991910345,
+   "usd_per_walk_hour": 0.42350974895200905,
+   "seconds": 285.71
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/corridor2": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "corridor2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.740144381965354,
+   "ate_se3_m": 4.020357103521774,
+   "jitter_m": 0.10473630701694409,
+   "rt_factor": 1.403264343938534,
+   "usd_per_walk_hour": 0.2740575263711957,
+   "seconds": 475.09
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/corridor3": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "corridor3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.7884773313113167,
+   "ate_se3_m": 1.457192124251478,
+   "jitter_m": 0.09098139482912339,
+   "rt_factor": 1.3746164038203064,
+   "usd_per_walk_hour": 0.2684625836661058,
+   "seconds": 398.72
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/corridor4": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "corridor4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.6987488422602248,
+   "ate_se3_m": 1.2632183323874377,
+   "jitter_m": 0.08724232239864411,
+   "rt_factor": 1.356965684880977,
+   "usd_per_walk_hour": 0.2650153982572548,
+   "seconds": 130.68
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "colmap-g-clahe_fast/corridor5": {
+  "config": "colmap-g-clahe_fast",
+  "walk": "corridor5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.7428849370451657,
+   "ate_se3_m": 1.4486868404528581,
+   "jitter_m": 0.06766518125237718,
+   "rt_factor": 1.4134490230738852,
+   "usd_per_walk_hour": 0.27604659420632977,
+   "seconds": 417.9
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 1,
+  "gt_covered": "start only",
+  "gt_covered_runs": [
+   "start only"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/room2": {
+  "config": "dpvo-s2-lc",
+  "walk": "room2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.005302866049031016,
+   "ate_se3_m": 0.37326819869046846,
+   "jitter_m": 0.0025276215444094484,
+   "rt_factor": 4.1564874249598205,
+   "usd_per_walk_hour": 2.427388656176535,
+   "seconds": 598.76
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/room3": {
+  "config": "dpvo-s2-lc",
+  "walk": "room3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.004976034350639834,
+   "ate_se3_m": 0.08966578852611114,
+   "jitter_m": 0.002133869522575223,
+   "rt_factor": 4.573672566039401,
+   "usd_per_walk_hour": 2.67102477856701,
+   "seconds": 644.91
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/room4": {
+  "config": "dpvo-s2-lc",
+  "walk": "room4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.005783125170852006,
+   "ate_se3_m": 0.36229273277175766,
+   "jitter_m": 0.002733323568018023,
+   "rt_factor": 2.339572555015785,
+   "usd_per_walk_hour": 1.3663103721292182,
+   "seconds": 260.52
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/room5": {
+  "config": "dpvo-s2-lc",
+  "walk": "room5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.006491124965573052,
+   "ate_se3_m": 0.36913933561019485,
+   "jitter_m": 0.0036033538509768572,
+   "rt_factor": 4.5950716517169266,
+   "usd_per_walk_hour": 2.683521844602685,
+   "seconds": 653.9
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/room6": {
+  "config": "dpvo-s2-lc",
+  "walk": "room6",
+  "status": "ok",
+  "metrics": {
+   "completeness": 0.9981060606060606,
+   "ate_m": 0.004860589161229194,
+   "ate_se3_m": 0.4360268494283084,
+   "jitter_m": 0.002314723443295392,
+   "rt_factor": 1.721767520953016,
+   "usd_per_walk_hour": 1.0055122322365613,
+   "seconds": 226.85
+  },
+  "meets_all": false,
+  "missed": [
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "full",
+  "gt_covered_runs": [
+   "full",
+   "full",
+   "full"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/corridor2": {
+  "config": "dpvo-s2-lc",
+  "walk": "corridor2",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.7694251178881549,
+   "ate_se3_m": 26.578082126848933,
+   "jitter_m": 0.10960330845628943,
+   "rt_factor": 3.9885918557909403,
+   "usd_per_walk_hour": 2.329337643781909,
+   "seconds": 1350.38
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end",
+   "start+end",
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/corridor3": {
+  "config": "dpvo-s2-lc",
+  "walk": "corridor3",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.8134719015609289,
+   "ate_se3_m": 14.201523868969906,
+   "jitter_m": 0.08854078179046,
+   "rt_factor": 4.170253547324235,
+   "usd_per_walk_hour": 2.435428071637353,
+   "seconds": 1209.62
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end",
+   "start+end",
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/corridor4": {
+  "config": "dpvo-s2-lc",
+  "walk": "corridor4",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.679711486506513,
+   "ate_se3_m": 1.3712171719188528,
+   "jitter_m": 0.08189867055370154,
+   "rt_factor": 2.281235011566436,
+   "usd_per_walk_hour": 1.3322412467547986,
+   "seconds": 219.69
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "start+end",
+  "gt_covered_runs": [
+   "start+end",
+   "start+end",
+   "start+end"
+  ],
+  "gt_covered_differ": false
+ },
+ "dpvo-s2-lc/corridor5": {
+  "config": "dpvo-s2-lc",
+  "walk": "corridor5",
+  "status": "ok",
+  "metrics": {
+   "completeness": 1.0,
+   "ate_m": 0.7424097410092806,
+   "ate_se3_m": 14.08070915481378,
+   "jitter_m": 0.0682776535053679,
+   "rt_factor": 3.93797247562796,
+   "usd_per_walk_hour": 2.2997759257667285,
+   "seconds": 1164.3
+  },
+  "meets_all": false,
+  "missed": [
+   "path error",
+   "jitter",
+   "runtime"
+  ],
+  "n_meeting": 0,
+  "n_runs": 3,
+  "gt_covered": "start only",
+  "gt_covered_runs": [
+   "start only",
+   "start only",
+   "start only"
+  ],
+  "gt_covered_differ": false
+ }
+}

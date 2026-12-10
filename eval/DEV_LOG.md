@@ -6,7 +6,7 @@ Every variant tried, including the ones that made things worse.
 
 Setup: ORB-SLAM3 v1.0 in Docker (`docker/orbslam3.Dockerfile`); viewer off, real-time sleep removed, SLAM source untouched.
 Shipped `Examples/*/TUM-VI.yaml`, `TUM_TimeStamps` and `TUM_IMU` files. Each configuration ran 3 times per walk, in parallel on
-CPUs 8-11, 12-15 and 16-19, while the COLMAP runs used CPUs 0-7. Runtime is container wall-clock, including about 9 s of
+CPUs 8-11, 12-15 and 16-19, while the COLMAP runs used CPUs 0-3 (corrected: an earlier version of this note said 0-7). Runtime is container wall-clock, including about 9 s of
 vocabulary loading (measured on a one-frame walk). Medians over the 3 runs; a missing value (largest map has no
 ground-truth overlap) counts as the worst. "Meets" means at least 2 of 3 runs meet all four targets.
 Produced by `src/orb_batch.sh`, `src/orb_smooth.py` and `src/orb_aggregate.py`.
