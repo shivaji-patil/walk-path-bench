@@ -140,3 +140,51 @@ start segment only and says nothing about drift around the loop. They fail on co
 * Expectation, not yet measured: both will still fail runtime on the clean layout (room1 needs about 130 s of
   extraction and matching plus about 200 s of mapping, against a 141 s walk), and both will fail corridors on
   completeness.
+
+## DPVO
+
+DPVO at commit 0ac95b6 with the released weights `dpvo.pth` (sha256 30d02dc2…c0ff12) and no
+retraining. The input is cam0 at 20 Hz, cut to 8 bits and remapped with `cv2.fisheye` to a
+512x512 pinhole view with a 90° field of view (f = 256 px, centred). Every row has 3 repeats,
+with the median shown. Two repeats run at a time, one per GPU (GTX 1080 Ti). Runtime counts the
+whole process: Python start-up, CUDA initialisation, model loading, every frame and the final
+optimisation. Cost uses the g4dn.xlarge price (Amendment 1) and is an estimate.
+
+| Variant | Walk | Completeness | ATE (cm) | SE(3) ATE (cm) | Jitter (cm) | Runtime (x walk) | USD / walk-h (g4dn, est.) | Runs meeting all | CPUs |
+|---|---|---|---|---|---|---|---|---|---|
+| dpvo-base | room1 | 1.00 | 23.7 | 68.3 | 3.09 | 3.22 | 1.88 | 0/3 | ['4,5', '6,7'] |
+| dpvo-base | corridor1 | 1.00 | 66.5 | 311.7 | 13.20 | 2.95 | 1.72 | 0/3 | ['4,5', '6,7'] |
+| dpvo-s2 | room1 | 1.00 | 21.8 | 46.6 | 2.92 | 1.46 | 0.85 | 0/3 | ['4,5,14,15', '6,7,16,17'] |
+| dpvo-s2 | corridor1 | 1.00 | 66.7 | 502.2 | 13.23 | 1.49 | 0.87 | 0/3 | ['4,5,14,15', '6,7,16,17'] |
+| dpvo-s2-clahe | room1 | 1.00 | 20.8 | 25.1 | 2.79 | 1.46 | 0.85 | 0/3 | ['4,5,14,15', '6,7,16,17'] |
+| dpvo-s2-clahe | corridor1 | 1.00 | 66.5 | 330.9 | 13.17 | 1.49 | 0.87 | 0/3 | ['4,5,14,15', '6,7,16,17'] |
+| dpvo-s2-lc | room1 | 1.00 | 0.5 | 40.8 | 0.35 | 5.15 | 3.01 | 0/3 | ['4,5,14,15', '6,7,16,17'] |
+| dpvo-s2-lc | corridor1 | 1.00 | 66.6 | 2198.5 | 13.25 | 4.01 | 2.34 | 0/3 | ['4,5,14,15', '6,7,16,17'] |
+
+Notes:
+
+* **dpvo-base** ran on 2 hyperthreads (4,5 or 6,7), whose sibling threads other jobs may have
+  been using. All later rows ran on whole cores (Amendment 2). Its runtime is not comparable
+  with the later rows.
+* **SE(3) ATE** is shown for completeness only. DPVO is monocular and has no metric scale, so
+  the Sim(3) column is the one scored.
+* **Stride 2** (dpvo-s2) feeds every 2nd frame. Grid frames that are not fed get positions
+  interpolated in time. This halved the runtime (3.2x to 1.5x) with no loss of accuracy. Even
+  so, no stride-2 run meets the runtime target.
+* **CLAHE** (dpvo-s2-clahe) uses the same settings as ORB-SLAM3's TUM-VI driver (clip 3.0,
+  8x8 tiles). The change from dpvo-s2 is within run-to-run spread, so CLAHE is not a measured
+  improvement.
+* **Loop closure** (dpvo-s2-lc, DPV-SLAM proximity loop closure, `LOOP_CLOSURE True`)
+  takes room1 from about 21 cm to **0.5 cm** ATE and from 2.9 cm to **0.35 cm** jitter. The
+  scale is also consistent across repeats (1.65 every time). It meets the accuracy and jitter
+  targets on room1, but its runtime rises to 5.2x, so it fails the runtime target.
+* **corridor1 fails with every setting, at about 66 cm.** This is monocular scale drift.
+  Aligned on the start segment alone, dpvo-s2 rep1 has 0.6 cm ATE at scale 2.4. By the end
+  segments the estimate has shrunk 7 to 16 times (segment scales 17 and 40). One Sim(3) cannot
+  fit both ends, so it shrinks the whole path towards a point, giving scales of 0.00 to 0.10 across the corridor runs and
+  jitter that is mostly the true motion. Proximity loop closure does not trigger, because after
+  that much drift the return to the start room is not near the start in the estimated map.
+  DPV-SLAM's image-retrieval ("classic") loop closure might catch it, but it needs DBoW2 and
+  DPRetrieval built, and it was not tried.
+
+No DPVO configuration met all targets on either dev walk.
