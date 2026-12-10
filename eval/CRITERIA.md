@@ -90,3 +90,18 @@ dropped.
 * ORB-M loses track or scale in corridors more often than ORB-SI.
 * COLMAP-I is the most accurate on rooms but fails the runtime target.
 * COLMAP-G is faster than COLMAP-I and slightly less accurate.
+
+## Amendment 1 (2026-12-09, after dev baselines had started, before any test run)
+
+A fifth pipeline is added because the machine's GPUs were idle:
+
+| ID | Pipeline | Input |
+|---|---|---|
+| DPVO | Deep Patch Visual Odometry (Teed, Lipson and Deng, NeurIPS 2023), released weights, no retraining; monocular | cam0 |
+
+It is scored by the same rules and targets. DPVO is a learned method and needs a GPU, so its
+runtime is measured on one GTX 1080 Ti plus 2 logical CPUs. Its hosting cost uses AWS
+g4dn.xlarge (4 vCPU, one T4 GPU, on-demand, ca-central-1): US$0.584 per hour, as listed by
+DoIT on 2026-12-09. A T4 is not a 1080 Ti, so DPVO's cost is an estimate, and it is marked as
+one in the report. DPVO is non-deterministic on GPU, so it runs 3 times per walk, like
+ORB-SLAM3. Nothing else in this file changes.
