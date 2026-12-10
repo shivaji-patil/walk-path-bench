@@ -105,3 +105,31 @@ g4dn.xlarge (4 vCPU, one T4 GPU, on-demand, ca-central-1): US$0.584 per hour, as
 DoIT on 2026-12-09. A T4 is not a 1080 Ti, so DPVO's cost is an estimate, and it is marked as
 one in the report. DPVO is non-deterministic on GPU, so it runs 3 times per walk, like
 ORB-SLAM3. Nothing else in this file changes.
+
+## Amendment 2 (2026-12-09, during dev tuning, before any test run)
+
+**Problem found on dev.** On this CPU, logical CPUs N and N+10 are the two hyperthreads of one
+physical core. The 4-CPU sets used so far (0-3, 8-11, 12-15, 16-19) each spread over 4
+physical cores, and each core was shared with another job. Identical COLMAP feature
+extraction took between 38 s and 74 s, and an ORB-M run on an idle machine had 0.42 cm
+jitter against 1.4 to 1.7 cm under load.
+
+**Change.** From the freeze on, every timed job gets 2 whole physical cores with both of
+their hyperthreads. That is what an AWS 4-vCPU instance is.
+
+| Set | Logical CPUs |
+|---|---|
+| A | 0, 1, 10, 11 |
+| B | 2, 3, 12, 13 |
+| C | 4, 5, 14, 15 |
+| D | 6, 7, 16, 17 |
+| E | 8, 9, 18, 19 |
+
+At most 5 timed jobs run at once, one per set. DPVO's jobs get a whole set like the others,
+plus one GPU each. The sets still share the L3 cache, memory bandwidth and turbo headroom, so
+timings remain approximate, and the report says so.
+
+**Consequence for runtime verdicts.** Runtime verdicts on dev were measured under the old
+layout. Before the test run, each frozen configuration is re-run on the dev walks under the
+new layout. Those re-runs, together with the test runs, are the ones whose runtimes are
+reported. Accuracy targets and every other rule stay unchanged.
