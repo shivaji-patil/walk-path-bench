@@ -6,10 +6,10 @@ pipelines on the TUM VI walks. Each walk gets one table row: path error, jitter,
 the hosting cost to process an hour of walking.
 
 The rules, targets and dev/test split are in [eval/CRITERIA.md](eval/CRITERIA.md). They were
-committed (`a67bdb2`) before any pipeline ran. The two amendments were committed before any
+committed (`8c66444`) before any pipeline ran. The two amendments were committed before any
 test run. Each pipeline's configuration was tuned on two dev walks only, then frozen in
-[eval/FROZEN.md](eval/FROZEN.md) (`e315e78`). Only after that did the code let the test walks run
-(`src/tumvi.py: check_allowed`).
+[eval/FROZEN.md](eval/FROZEN.md) (`429aa02`). Only after that did the code let the test walks run:
+the runners refuse a test walk unless FROZEN.md is committed and unchanged.
 
 ## Targets (per walk)
 
@@ -37,7 +37,7 @@ its cost is an estimate.
 DPVO's cost is an estimate (see above). Rows are medians over walks; per-walk rows are medians of 3 runs, except COLMAP (one seeded run).
 
 Full per-walk table and figures: [results/test/REPORT.md](results/test/REPORT.md). Dev walks:
-[results/dev/REPORT.md](results/dev/REPORT.md). An interactive viewer: `web/index.html`.
+[results/dev/REPORT.md](results/dev/REPORT.md).
 
 ## What I found
 
@@ -105,9 +105,9 @@ The predictions were written in CRITERIA.md before any run.
 
 ## Amendments
 
-1. **DPVO added** (`2eb6c02`). The GPUs were idle, so a learned pipeline was added under the
+1. **DPVO added** (`bf90f1d`). The GPUs were idle, so a learned pipeline was added under the
    same rules, before any test run.
-2. **Whole-core CPU sets** (`b5c50b1`). On dev, two jobs shared each physical core's
+2. **Whole-core CPU sets** (`85e748c`). On dev, two jobs shared each physical core's
    hyperthreads. Identical work took 38–74 s, and ORB-M's jitter tripled under load. Every
    frozen configuration was re-timed on dev under the new layout before the test run.
 
@@ -120,17 +120,14 @@ The predictions were written in CRITERIA.md before any run.
   DPVO.
 * Only light tuning: a handful of configurations per pipeline, on two walks.
 
-## Reproduce
+## About this repository
 
-```bash
-./scripts_fetch.sh room1 corridor1 ...        # download + verify TUM VI walks into data/
-docker build -f docker/orbslam3.Dockerfile -t orbslam3 .
-uv venv && uv pip install -r requirements.txt  # numpy, scipy, opencv, pycolmap, matplotlib
-python src/run_frozen.py --walks room2 ...    # ORB-SLAM3 + COLMAP, pinned CPU sets
-python src/run_dpvo.py room2 ... --name dpvo-s2-lc --stride 2 --opts LOOP_CLOSURE True --reps 3
-python src/report.py --set test --runs runs/frozen --configs ORB-M ORB-SI+feat750 \
-    colmap-i-clahe_fast colmap-g-clahe_fast dpvo-s2-lc
-```
+This public repository holds the rules, the dev log and the results. The pipeline code (runners,
+scorer, report generator, Docker builds) and the per-run trajectories are kept private and are
+available on request. File names such as `src/run_orb.py` in the logs refer to that private code.
 
-DPVO is built from source with CUDA 12.6 (`docker/dpvo-build.Dockerfile`) and run in its own
-virtualenv; see `src/run_dpvo.py`.
+The commit history is the private repository's history with the code removed. Commit dates and
+order are unchanged, so it still shows the rules were committed before the runs they govern.
+
+Data: [TUM VI](https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset) (Schubert et al.,
+IROS 2018), 512×512 export.
