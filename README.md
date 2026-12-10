@@ -6,9 +6,9 @@ pipelines on the TUM VI walks. Each walk gets one table row: path error, jitter,
 the hosting cost to process an hour of walking.
 
 The rules, targets and dev/test split are in [eval/CRITERIA.md](eval/CRITERIA.md). They were
-committed (`8c66444`) before any pipeline ran. The two amendments were committed before any
+committed (`baebbbd`) before any pipeline ran. The two amendments were committed before any
 test run. Each pipeline's configuration was tuned on two dev walks only, then frozen in
-[eval/FROZEN.md](eval/FROZEN.md) (`429aa02`). Only after that did the code let the test walks run.
+[eval/FROZEN.md](eval/FROZEN.md) (`265947b`). Only after that did the code let the test walks run.
 
 ## Targets (per walk)
 
@@ -111,9 +111,9 @@ The predictions were written in CRITERIA.md before any run.
 
 ## Amendments
 
-1. **DPVO added** (`bf90f1d`). The GPUs were idle, so a learned pipeline was added under the
+1. **DPVO added** (`1bdd5b8`). The GPUs were idle, so a learned pipeline was added under the
    same rules, before any test run.
-2. **Whole-core CPU sets** (`85e748c`). On dev, two jobs shared each physical core's
+2. **Whole-core CPU sets** (`f1c2d1b`). On dev, two jobs shared each physical core's
    hyperthreads. The same COLMAP feature extraction took 38 s in one run and 55 s in another, and
    ORB-M's jitter was 0.42 cm on an idle machine against 1.4–1.7 cm under load. The four CPU
    configurations were re-timed on dev under the new layout before the test run; DPVO's dev runs
