@@ -20,9 +20,9 @@
   "gt_covered_runs": [
    "full",
    "full",
-   "full"
+   "partial (79 %)"
   ],
-  "gt_covered_differ": false
+  "gt_covered_differ": true
  },
  "ORB-M/room3": {
   "config": "ORB-M",
@@ -235,11 +235,11 @@
   ],
   "n_meeting": 0,
   "n_runs": 3,
-  "gt_covered": "start only",
+  "gt_covered": "start+end",
   "gt_covered_runs": [
-   "start only",
-   "start only",
-   "start only"
+   "start+end",
+   "start+end",
+   "start+end"
   ],
   "gt_covered_differ": false
  },
@@ -462,11 +462,11 @@
   "missed": [],
   "n_meeting": 2,
   "n_runs": 3,
-  "gt_covered": "start only",
+  "gt_covered": "start+end",
   "gt_covered_runs": [
-   "start only",
-   "start only",
-   "start only"
+   "start+end",
+   "start+end",
+   "start+end"
   ],
   "gt_covered_differ": false
  },
@@ -517,9 +517,9 @@
   ],
   "n_meeting": 0,
   "n_runs": 1,
-  "gt_covered": "full",
+  "gt_covered": "partial (25 %)",
   "gt_covered_runs": [
-   "full"
+   "partial (25 %)"
   ],
   "gt_covered_differ": false
  },
@@ -940,9 +940,9 @@
   ],
   "n_meeting": 0,
   "n_runs": 1,
-  "gt_covered": "start only",
+  "gt_covered": "start+end",
   "gt_covered_runs": [
-   "start only"
+   "start+end"
   ],
   "gt_covered_differ": false
  },
@@ -1189,11 +1189,11 @@
   ],
   "n_meeting": 0,
   "n_runs": 3,
-  "gt_covered": "start only",
+  "gt_covered": "start+end",
   "gt_covered_runs": [
-   "start only",
-   "start only",
-   "start only"
+   "start+end",
+   "start+end",
+   "start+end"
   ],
   "gt_covered_differ": false
  }

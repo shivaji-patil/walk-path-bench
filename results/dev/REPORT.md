@@ -21,7 +21,11 @@ ORB-SLAM3 and DPVO rows are the median of 3 runs; a walk meets targets if at lea
 
 † start segment only: does not measure drift
 
-GT covered: which ground-truth segments of the walk hold at least 10 poses of the run's largest map (rooms have ground truth throughout). Verdicts follow eval/CRITERIA.md unchanged, whatever the coverage.
+GT covered: for corridors, which ground-truth segments of the walk (the start, and any later one) hold at least 10 poses of the run's largest map; for rooms, 'full' if the largest map covers at least 95 % of the ground-truth samples, else the share it covers. Verdicts follow eval/CRITERIA.md unchanged, whatever the coverage.
+
+Path error has a ceiling. Sim(3) alignment may shrink a path, and a path shrunk to a single point scores the spread of the ground truth around its centre: corridor1 76 cm. A path error near that value, with a fitted scale far below 1, means the path is unusable rather than drifted by that amount.
+
+DPVO processes every second frame; at grid times between two processed frames (0.1 s apart) its pose is interpolated, and those poses count toward its completeness.
 
 SE(3) error is the rigid (no scale) alignment, shown only for ORB-SI, which has metric scale. Corridor path errors use the start and end of each walk only, where ground truth exists, so they measure drift around the loop.
 
@@ -29,13 +33,13 @@ SE(3) error is the rigid (no scale) alignment, shown only for ORB-SI, which has 
 
 Ranked by walks meeting all targets, ties broken by median hosting cost.
 
-| Pipeline | Meets targets on | Median path error (cm) | Median jitter (cm) | Median runtime (x walk) | Median US$ / walk-hour |
-|---|---|---|---|---|---|
-| ORB-SI (feat750) | 2 of 2 walks | 1.0 | 0.50 | 0.81 | 0.158 |
-| ORB-M | 1 of 2 walks | 19.7 | 2.84 | 0.58 | 0.114 |
-| COLMAP-G (clahe_fast) | 0 of 2 walks | 3.5 | 0.60 | 1.77 | 0.345 |
-| COLMAP-I (clahe_fast) | 0 of 2 walks | 3.1 | 0.35 | 1.87 | 0.364 |
-| DPVO (s2-lc) | 0 of 2 walks | 33.6 | 6.80 | 4.58 | 2.675 |
+| Pipeline | Meets targets on | Walks with a path error | Median path error (cm) | Median jitter (cm) | Median runtime (x walk) | Median US$ / walk-hour |
+|---|---|---|---|---|---|---|
+| ORB-SI (feat750) | 2 of 2 walks | 2 of 2 | 1.0 | 0.50 | 0.81 | 0.158 |
+| ORB-M | 1 of 2 walks | 2 of 2 | 19.7 | 2.84 | 0.58 | 0.114 |
+| COLMAP-G (clahe_fast) | 0 of 2 walks | 2 of 2 | 3.5 | 0.60 | 1.77 | 0.345 |
+| COLMAP-I (clahe_fast) | 0 of 2 walks | 1 of 2 | 3.1 | 0.35 | 1.87 | 0.364 |
+| DPVO (s2-lc) | 0 of 2 walks | 2 of 2 | 33.6 | 6.80 | 4.58 | 2.675 |
 
 ## Figures
 
@@ -45,8 +49,8 @@ Top-down camera paths after Sim(3) alignment to ground truth (black). Gaps are f
 
 ![Accuracy vs cost](accuracy_vs_cost.png)
 
-Path error against hosting cost, one point per pipeline and walk. Dashed lines are the targets; the lower-left box is where a walk has to land. Hollow markers: the run's map covers only one ground-truth segment, so its path error does not measure drift.
+Path error against hosting cost, one point per pipeline and walk. Dashed lines are the targets; the lower-left box is where a walk has to land. Hollow markers: the run's map covers only one ground-truth segment, so its path error does not measure drift. Dashed and dotted verticals: the 1.0x runtime target at the CPU and GPU prices.
 
 ![Jitter](jitter.png)
 
-The shake the jitter metric measures: the error minus its centred 1-second average, for one walk.
+The shake the jitter metric measures: the error minus its centred 1-second average, for one walk. Each panel shows the repeat with the median path error, labelled with that repeat's own jitter.

@@ -8,14 +8,14 @@ ORB-SLAM3 and DPVO rows are the median of 3 runs; a walk meets targets if at lea
 
 | Walk | Pipeline | Completeness | GT covered | Path error (cm) | SE(3) error (cm) | Jitter (cm) | Runtime (x walk) | US$ / walk-hour | Runs meeting | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|
-| room2 | ORB-M | 98.8 % | full | 0.7 | – | 0.48 | 0.59 | 0.116 | 2/3 | **meets** |
+| room2 | ORB-M | 98.8 % | full (repeats differ: full, full, partial (79 %)) | 0.7 | – | 0.48 | 0.59 | 0.116 | 2/3 | **meets** |
 | room2 | ORB-SI (feat750) | 97.9 % | full | 0.6 | 1.5 | 0.28 | 0.81 | 0.159 | 3/3 | **meets** |
 | room2 | COLMAP-I (clahe_fast) | 100.0 % | full | 16.5 | – | 1.30 | 1.71 | 0.334 | 0/1 | misses: path error, jitter, runtime |
 | room2 | COLMAP-G (clahe_fast) | 100.0 % | full | 23.8 | – | 1.80 | 2.02 | 0.394 | 0/1 | misses: path error, jitter, runtime |
 | room2 | DPVO (s2-lc) | 100.0 % | full | 0.5 | – | 0.25 | 4.16 | 2.427 | 0/3 | misses: runtime |
 | room3 | ORB-M | 99.5 % | full | 9.7 | – | 4.53 | 0.60 | 0.116 | 0/3 | misses: jitter |
 | room3 | ORB-SI (feat750) | 97.7 % | full | 0.8 | 0.9 | 0.35 | 0.81 | 0.157 | 3/3 | **meets** |
-| room3 | COLMAP-I (clahe_fast) | 23.0 % | full | 1.1 | – | 0.16 | 1.40 | 0.273 | 0/1 | misses: completeness, runtime |
+| room3 | COLMAP-I (clahe_fast) | 23.0 % | partial (25 %) | 1.1 | – | 0.16 | 1.40 | 0.273 | 0/1 | misses: completeness, runtime |
 | room3 | COLMAP-G (clahe_fast) | 100.0 % | full | 95.0 | – | 6.10 | 1.95 | 0.380 | 0/1 | misses: path error, jitter, runtime |
 | room3 | DPVO (s2-lc) | 100.0 % | full | 0.5 | – | 0.21 | 4.57 | 2.671 | 0/3 | misses: runtime |
 | room4 | ORB-M | 97.3 % | full | 0.7 | – | 0.46 | 0.66 | 0.128 | 3/3 | **meets** |
@@ -48,16 +48,20 @@ ORB-SLAM3 and DPVO rows are the median of 3 runs; a walk meets targets if at lea
 | corridor4 | COLMAP-I (clahe_fast) | 40.4 % | end only | 0.3‡ | – | 0.18 | 1.32 | 0.257 | 0/1 | misses: completeness, runtime |
 | corridor4 | COLMAP-G (clahe_fast) | 100.0 % | start+end | 69.9 | – | 8.72 | 1.36 | 0.265 | 0/1 | misses: path error, jitter, runtime |
 | corridor4 | DPVO (s2-lc) | 100.0 % | start+end | 68.0 | – | 8.19 | 2.28 | 1.332 | 0/3 | misses: path error, jitter, runtime |
-| corridor5 | ORB-M | 99.1 % | start only | 35.8† | – | 1.79 | 0.49 | 0.095 | 0/3 | misses: path error, jitter |
-| corridor5 | ORB-SI (feat750) | 98.1 % | start only | 2.5† | 2.6 | 0.32 | 0.74 | 0.144 | 2/3 | **meets** |
+| corridor5 | ORB-M | 99.1 % | start+end | 35.8 | – | 1.79 | 0.49 | 0.095 | 0/3 | misses: path error, jitter |
+| corridor5 | ORB-SI (feat750) | 98.1 % | start+end | 2.5 | 2.6 | 0.32 | 0.74 | 0.144 | 2/3 | **meets** |
 | corridor5 | COLMAP-I (clahe_fast) | 31.2 % | none | – | – | – | 1.13 | 0.221 | 0/1 | misses: completeness, path error, jitter, runtime |
-| corridor5 | COLMAP-G (clahe_fast) | 100.0 % | start only | 74.3† | – | 6.77 | 1.41 | 0.276 | 0/1 | misses: path error, jitter, runtime |
-| corridor5 | DPVO (s2-lc) | 100.0 % | start only | 74.2† | – | 6.83 | 3.94 | 2.300 | 0/3 | misses: path error, jitter, runtime |
+| corridor5 | COLMAP-G (clahe_fast) | 100.0 % | start+end | 74.3 | – | 6.77 | 1.41 | 0.276 | 0/1 | misses: path error, jitter, runtime |
+| corridor5 | DPVO (s2-lc) | 100.0 % | start+end | 74.2 | – | 6.83 | 3.94 | 2.300 | 0/3 | misses: path error, jitter, runtime |
 
 † start segment only: does not measure drift
 ‡ end segment only: does not measure drift
 
-GT covered: which ground-truth segments of the walk hold at least 10 poses of the run's largest map (rooms have ground truth throughout). Verdicts follow eval/CRITERIA.md unchanged, whatever the coverage.
+GT covered: for corridors, which ground-truth segments of the walk (the start, and any later one) hold at least 10 poses of the run's largest map; for rooms, 'full' if the largest map covers at least 95 % of the ground-truth samples, else the share it covers. Verdicts follow eval/CRITERIA.md unchanged, whatever the coverage.
+
+Path error has a ceiling. Sim(3) alignment may shrink a path, and a path shrunk to a single point scores the spread of the ground truth around its centre: corridor2 85 cm, corridor3 91 cm, corridor4 76 cm, corridor5 80 cm. A path error near that value, with a fitted scale far below 1, means the path is unusable rather than drifted by that amount.
+
+DPVO processes every second frame; at grid times between two processed frames (0.1 s apart) its pose is interpolated, and those poses count toward its completeness.
 
 SE(3) error is the rigid (no scale) alignment, shown only for ORB-SI, which has metric scale. Corridor path errors use the start and end of each walk only, where ground truth exists, so they measure drift around the loop.
 
@@ -65,13 +69,13 @@ SE(3) error is the rigid (no scale) alignment, shown only for ORB-SI, which has 
 
 Ranked by walks meeting all targets, ties broken by median hosting cost.
 
-| Pipeline | Meets targets on | Median path error (cm) | Median jitter (cm) | Median runtime (x walk) | Median US$ / walk-hour |
-|---|---|---|---|---|---|
-| ORB-SI (feat750) | 8 of 9 walks | 1.0 | 0.41 | 0.81 | 0.157 |
-| ORB-M | 2 of 9 walks | 5.9 | 1.64 | 0.59 | 0.116 |
-| COLMAP-I (clahe_fast) | 0 of 9 walks | 3.1 | 0.26 | 1.40 | 0.273 |
-| COLMAP-G (clahe_fast) | 0 of 9 walks | 69.9 | 6.10 | 1.95 | 0.380 |
-| DPVO (s2-lc) | 0 of 9 walks | 0.6 | 0.36 | 3.99 | 2.329 |
+| Pipeline | Meets targets on | Walks with a path error | Median path error (cm) | Median jitter (cm) | Median runtime (x walk) | Median US$ / walk-hour |
+|---|---|---|---|---|---|---|
+| ORB-SI (feat750) | 8 of 9 walks | 9 of 9 | 1.0 | 0.41 | 0.81 | 0.157 |
+| ORB-M | 2 of 9 walks | 8 of 9 | 5.9 | 1.64 | 0.59 | 0.116 |
+| COLMAP-I (clahe_fast) | 0 of 9 walks | 6 of 9 | 3.1 | 0.26 | 1.40 | 0.273 |
+| COLMAP-G (clahe_fast) | 0 of 9 walks | 9 of 9 | 69.9 | 6.10 | 1.95 | 0.380 |
+| DPVO (s2-lc) | 0 of 9 walks | 9 of 9 | 0.6 | 0.36 | 3.99 | 2.329 |
 
 ## Figures
 
@@ -81,8 +85,8 @@ Top-down camera paths after Sim(3) alignment to ground truth (black). Gaps are f
 
 ![Accuracy vs cost](accuracy_vs_cost.png)
 
-Path error against hosting cost, one point per pipeline and walk. Dashed lines are the targets; the lower-left box is where a walk has to land. Hollow markers: the run's map covers only one ground-truth segment, so its path error does not measure drift.
+Path error against hosting cost, one point per pipeline and walk. Dashed lines are the targets; the lower-left box is where a walk has to land. Hollow markers: the run's map covers only one ground-truth segment, so its path error does not measure drift. Dashed and dotted verticals: the 1.0x runtime target at the CPU and GPU prices.
 
 ![Jitter](jitter.png)
 
-The shake the jitter metric measures: the error minus its centred 1-second average, for one walk.
+The shake the jitter metric measures: the error minus its centred 1-second average, for one walk. Each panel shows the repeat with the median path error, labelled with that repeat's own jitter.
